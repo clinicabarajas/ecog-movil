@@ -42,7 +42,7 @@ function medirAreas26(p,i,j){
 }
 function rot26(x,n=3){return Number.isFinite(x)?x.toFixed(n).replace('.',','):'—'}
 function dibujarAreas26(W,H,r,ref,invert){
- const ww=W/2,sz=Math.min(16,Math.max(9,ww/20)),pad=sz*1.35,top=sz*2.35,bt=H-sz*2.45;
+ const ww=W/2,sz=Math.min(16,Math.max(9,ww/20)),pad=sz*1.35,top=sz*3.1,bt=H-sz*2.95;
  const all=ref?[r,ref]:[r],tmax=Math.min(6,Math.max(3,...all.map(x=>(x.A?.last[0]??x.S?.last[0]??x.n[0])+.45))),yvals=all.flatMap(x=>x.p.filter(z=>z[0]<=tmax).map(z=>z[1])),lo=Math.min(-.05,...yvals),hi=Math.max(.02,...yvals),X=t=>pad+t/tmax*(ww-2*pad),Y=v=>top+(bt-top)*(invert?(v-lo):(hi-v))/(hi-lo),pt=z=>X(z[0])+','+Y(z[1]),txt=(x,y,s,c='#244958',a='middle',b=0)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="font:'+(b?'bold ':'')+sz+'px Arial;fill:'+c+';stroke:white;stroke-width:2px;paint-order:stroke">'+s+'</text>',path=(z,c,w,d='')=>'<polyline points="'+z.map(pt).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-dasharray="'+d+'" stroke-linejoin="round"/>',mark=(z,c)=>'<circle cx="'+X(z[0])+'" cy="'+Y(z[1])+'" r="2.5" fill="'+c+'"/>',points=a=>a.p.filter(z=>z[0]<=tmax);
  return ['A','S'].map((key,j)=>{const a=r[key],c=j?'#087347':'#895200',color=j?'#55df83':'#ffda30';let h='<g transform="translate('+(j*ww)+' 0)">'+txt(ww/2,sz+1,'Área '+(j?'SP':'AP')+' · '+rot26(a?.total,4)+' µV·ms',c,'middle',1)+path([[0,0],[tmax,0]],'#82949b',1);
  if(a){for(const poly of a.polys)h+='<polygon points="'+poly.map(pt).join(' ')+'" fill="'+color+'" opacity=".77"/>';h+=path([a.first,a.last],c,1.35,'4 2')}
